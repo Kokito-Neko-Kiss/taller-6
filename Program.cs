@@ -9,7 +9,7 @@ builder.Services.AddSingleton<TaskService>();
 
 var app = builder.Build();
 
-// 2. Registrar el Middleware de excepciones (¡Debe ir aquí!)
+// 2. Registrar el Middleware de excepciones (¡Debe ir aquí al inicio del pipeline!)
 app.UseMiddleware<GlobalExceptionMiddleware>();
 
 app.UseHttpsRedirection();

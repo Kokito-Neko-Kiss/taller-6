@@ -29,6 +29,14 @@ public class TaskService
     {
         if (string.IsNullOrWhiteSpace(dto.Title)) throw new BadRequestException("El título es obligatorio.");
         
+        // === NUEVA VALIDACIÓN PARA EL 409 CONFLICT ===
+        bool titleExists = _tasks.Any(t => t.Title.Equals(dto.Title, StringComparison.OrdinalIgnoreCase));
+        if (titleExists)
+        {
+            throw new ConflictException($"Ya existe una tarea registrada con el título '{dto.Title}'.");
+        }
+        // ===========================================
+
         var newTask = new TodoTask {
             Id = _nextId++,
             Title = dto.Title,
@@ -59,7 +67,6 @@ public class TaskService
         var task = GetById(id);
         if (dto.Title is not null) task.Title = dto.Title;
         if (dto.Status is not null) task.Status = dto.Status;
-        // Agrega aquí validaciones de Status/Priority si lo deseas...
         return task;
     }
 
